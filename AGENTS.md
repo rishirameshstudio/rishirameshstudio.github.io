@@ -57,4 +57,3 @@ For Claude Code, `.claude/settings.json` enforces these rules: it prompts before
 Delete each line once it's fixed.
 
 - Placeholder content still to replace: `hello@example.studio`, client names, testimonials, stats, journal posts, the "Studio®" wordmark, the NY clock and the meta description.
-- The images total about 3 MB. Several are still over the 500 KB target (`patch-context.jpg`, `guidely-thumbnail.jpg`).

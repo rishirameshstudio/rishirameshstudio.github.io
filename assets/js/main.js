@@ -24,5 +24,19 @@ const clock = document.querySelector('#clock');
 function updateClock() {
   clock.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
 }
-updateClock();
-setInterval(updateClock, 60000);
+if (clock) {
+  updateClock();
+  setInterval(updateClock, 60000);
+}
+
+const marquee = document.querySelector('.case-marquee');
+const marqueeToggle = document.querySelector('.marquee-toggle');
+if (marquee && marqueeToggle) {
+  marqueeToggle.addEventListener('click', () => {
+    const paused = marquee.classList.toggle('is-paused');
+    marqueeToggle.querySelector('.marquee-label').textContent = paused ? 'Play' : 'Pause';
+    marqueeToggle.querySelector('.marquee-icon').textContent = paused ? '▶' : '❚❚';
+    marqueeToggle.setAttribute('aria-label', paused ? 'Play slider' : 'Pause slider');
+    marqueeToggle.setAttribute('aria-pressed', String(paused));
+  });
+}
