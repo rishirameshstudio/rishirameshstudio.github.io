@@ -173,6 +173,8 @@ section.content-section.faq-layout { padding: 32px var(--page-gutter) 96px; }
 .case-section > .case-grid:not(:first-child) { margin-top: clamp(80px, 9vw, 140px); }
 .case-section > .case-subhead + * { margin-top: clamp(24px, 3vw, 40px); }
 .case-section > h2.case-subhead { margin-top: clamp(64px, 7vw, 112px); }
+.case-section > h3.case-subhead:not(:first-child) { margin-top: clamp(40px, 5vw, 72px); }
+.case-section > .case-figure:not(:first-child) { margin-top: clamp(40px, 5vw, 72px); }
 .case-section > .section-kicker:first-child + .case-grid { margin-top: 0; }
 .case-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
 .case-head { grid-column: 1 / span 4; }
@@ -327,3 +329,30 @@ section.content-section.faq-layout { padding: 32px var(--page-gutter) 96px; }
 .case-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; align-items: stretch; }
 .case-duo > .case-media { aspect-ratio: auto; height: 100%; }
 @media (max-width: 760px) { .case-duo { grid-template-columns: 1fr; } .case-duo > .case-media { aspect-ratio: 1; height: auto; } }
+
+/* Slideshow (click-through arrows) */
+.case-slideshow { position: relative; }
+.slideshow-viewport { overflow: hidden; border-radius: 12px; }
+.slideshow-track { display: flex; transition: transform .45s cubic-bezier(.4,0,.2,1); }
+.slideshow-track > .slideshow-slide { flex: 0 0 100%; min-width: 0; margin: 0; }
+.slideshow-slide .case-media { width: 100%; }
+.slideshow-slide figcaption { margin-top: 18px; }
+.slideshow-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; }
+.slideshow-arrow { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; border: none; background: var(--ink); color: var(--paper); font-size: 20px; line-height: 1; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.slideshow-arrow:hover { background: var(--orange); }
+.slideshow-arrow:active { transform: scale(.94); }
+.slideshow-counter { font: 12px 'Chivo Mono', monospace; color: var(--muted); letter-spacing: .08em; }
+@media (prefers-reduced-motion: reduce) { .slideshow-track { transition: none; } }
+
+/* Improvement before/after pair inside a slide */
+.slide-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .slide-compare { grid-template-columns: 1fr; } }
+
+/* Lighter subheading under a heading */
+.case-subhead-sub { margin: 10px 0 0; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.4; letter-spacing: -.03em; font-weight: 500; color: var(--muted); }
+
+/* Small muted disclaimer line in the intro meta */
+.case-disclaimer { margin: 0 0 32px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+
+/* Row of same-aspect-ratio concept screens */
+.case-screen { aspect-ratio: 4 / 3; }

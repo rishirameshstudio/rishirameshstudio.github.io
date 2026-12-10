@@ -40,3 +40,20 @@ if (marquee && marqueeToggle) {
     marqueeToggle.setAttribute('aria-pressed', String(paused));
   });
 }
+
+document.querySelectorAll('.case-slideshow').forEach((show) => {
+  const track = show.querySelector('.slideshow-track');
+  if (!track) return;
+  const slides = [...track.children];
+  const prevBtn = show.querySelector('[data-dir="prev"]');
+  const nextBtn = show.querySelector('[data-dir="next"]');
+  const counter = show.querySelector('.slideshow-counter');
+  let i = 0;
+  const update = () => {
+    track.style.transform = `translateX(-${i * 100}%)`;
+    if (counter) counter.textContent = `${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+  };
+  if (prevBtn) prevBtn.addEventListener('click', () => { i = (i - 1 + slides.length) % slides.length; update(); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { i = (i + 1) % slides.length; update(); });
+  update();
+});
