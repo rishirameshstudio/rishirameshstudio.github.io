@@ -79,6 +79,7 @@ section.content-section { padding: 120px var(--page-gutter); }
 .work-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
 .work-info { grid-column: 1 / span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-width: 0; }
 .work-title { margin: 0; font-size: clamp(28px, 2.6vw, 38px); font-weight: 500; letter-spacing: -.065em; line-height: 1.05; }
+@media (min-width: 1050px) { .work-title--nowrap { white-space: nowrap; width: max-content; } }
 .work-media { position: relative; grid-column: 6 / -1; min-width: 0; margin: 0; }
 .work-desc { max-width: 40ch; margin: 0 0 clamp(24px, 3vw, 48px); font-size: clamp(16px, 1.4vw, 20px); line-height: 1.3; letter-spacing: -.03em; }
 .work-category { position: absolute; top: 100%; right: 0; display: flex; justify-content: flex-end; gap: 16px; margin: 12px 0 0; font: 11px 'Chivo Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
@@ -315,3 +316,14 @@ section.content-section.faq-layout { padding: 32px var(--page-gutter) 96px; }
   .client-track { animation: none !important; transform: none; }
   .client-set[aria-hidden="true"] { display: none; }
 }
+
+.case-figure { margin: 0; }
+.case-figure figcaption { margin-top: 14px; }
+.case-figure h3 { margin: 0 0 6px; font-size: clamp(20px, 1.8vw, 26px); font-weight: 500; letter-spacing: -.05em; line-height: 1.1; }
+.case-figure p { margin: 0; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.4; letter-spacing: -.03em; }
+.case-cmf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .case-cmf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#proto-title { margin-top: clamp(40px, 5vw, 72px); }
+.case-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 24px; align-items: stretch; }
+.case-duo > .case-media { aspect-ratio: auto; height: 100%; }
+@media (max-width: 760px) { .case-duo { grid-template-columns: 1fr; } .case-duo > .case-media { aspect-ratio: 1; height: auto; } }
