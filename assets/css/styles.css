@@ -350,9 +350,8 @@ section.content-section.faq-layout { padding: 32px var(--page-gutter) 96px; }
 .slide-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 760px) { .slide-compare { grid-template-columns: 1fr; } }
 
-/* Before/after toggle: one frame, two panes, switched by a centered iOS-style switch below it */
-.case-toggle .case-media { max-width: 480px; margin: 0 auto; }
-.case-toggle-switch { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 24px; }
+/* Before/after toggle: one frame, two panes, switched by a centered iOS-style switch */
+.case-toggle-switch { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 24px; }
 .case-toggle-label { font: 15px 'Chivo Mono', monospace; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; transition: color .25s ease; }
 .case-toggle-label.is-active { color: var(--ink); }
 .case-toggle-track { position: relative; flex: 0 0 auto; width: 76px; height: 42px; padding: 0; border: none; border-radius: 100px; background: var(--line); cursor: pointer; transition: background .25s ease; }
