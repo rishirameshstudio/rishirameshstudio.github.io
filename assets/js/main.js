@@ -57,3 +57,22 @@ document.querySelectorAll('.case-slideshow').forEach((show) => {
   if (nextBtn) nextBtn.addEventListener('click', () => { i = (i + 1) % slides.length; update(); });
   update();
 });
+
+document.querySelectorAll('.case-toggle').forEach((toggle) => {
+  const track = toggle.querySelector('.case-toggle-track');
+  const labels = [...toggle.querySelectorAll('.case-toggle-label')];
+  const panes = [...toggle.querySelectorAll('.case-toggle-pane')];
+  if (!track) return;
+  const setState = (target) => {
+    const isAfter = target === 'after';
+    track.setAttribute('aria-checked', String(isAfter));
+    labels.forEach((l) => l.classList.toggle('is-active', l.getAttribute('data-toggle-target') === target));
+    panes.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-toggle-pane') === target));
+  };
+  track.addEventListener('click', () => {
+    setState(track.getAttribute('aria-checked') === 'true' ? 'before' : 'after');
+  });
+  labels.forEach((label) => {
+    label.addEventListener('click', () => setState(label.getAttribute('data-toggle-target')));
+  });
+});
