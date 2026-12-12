@@ -370,3 +370,68 @@ section.content-section.faq-layout { padding: 32px var(--page-gutter) 96px; }
 
 /* Row of same-aspect-ratio concept screens */
 .case-screen { aspect-ratio: 4 / 3; }
+
+/* Image aspect helpers */
+.case-ar { aspect-ratio: var(--ar, 4 / 3); }
+.case-contain { background: var(--paper); }
+.case-contain img { object-fit: contain; }
+
+/* Horizontal bullet row */
+.case-points { display: flex; flex-wrap: wrap; gap: 10px 36px; margin: clamp(28px, 3.5vw, 48px) 0 0; padding: 0; list-style: none; font-size: clamp(15px, 1.3vw, 18px); letter-spacing: -.03em; }
+.case-points li { display: flex; align-items: center; gap: 10px; }
+.case-points li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+.case-points + .case-media { margin-top: clamp(24px, 3vw, 40px); }
+
+/* Persona goal icons (no box, animated) */
+.case-icon { margin: 0 0 18px; color: var(--ink); }
+.case-icon svg { display: block; width: clamp(88px, 9vw, 120px); height: auto; overflow: visible; }
+.case-icon .i-fill { fill: currentColor; }
+.case-icon .i-line { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.case-icon .i-hole { fill: var(--paper); }
+.case-icon .i-anim, .case-icon .ico-arrow, .case-icon .ico-knobg { transform-box: fill-box; transform-origin: center; }
+.case-icon .ico-knob { fill: currentColor; }
+.case-icon .ico-knobspark { fill: var(--paper); }
+.case-icon .ico-ray { stroke-dasharray: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .case-icon .ico-gear { animation: ico-spin 18s linear infinite; }
+  .case-icon .ico-arrow { animation: ico-nudge 2.4s ease-in-out infinite; }
+  .case-icon .ico-spark { animation: ico-twinkle 2.6s ease-in-out infinite; }
+  .case-icon .ico-ray { animation: ico-ray 3s ease-in-out infinite; }
+  .case-icon .ico-eye { animation: ico-blink 5s ease-in-out infinite; }
+  .case-icon .ico-track { animation: ico-track 4.5s ease-in-out infinite; }
+  .case-icon .ico-knobg { animation: ico-slide 4.5s ease-in-out infinite; }
+  .case-icon .ico-knob { animation: ico-knob 4.5s ease-in-out infinite; }
+  .case-icon .ico-knobspark { animation: ico-knobspark 4.5s ease-in-out infinite; }
+}
+@keyframes ico-spin { to { transform: rotate(360deg); } }
+@keyframes ico-nudge { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(5px); } }
+@keyframes ico-twinkle { 0%, 100% { transform: scale(.55); opacity: .55; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes ico-ray { 0% { stroke-dashoffset: 1; opacity: 0; } 25%, 65% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; } }
+@keyframes ico-blink { 0%, 86%, 100% { transform: scaleY(1); } 91% { transform: scaleY(.08); } }
+@keyframes ico-slide { 0%, 15%, 85%, 100% { transform: translateX(0); } 32%, 68% { transform: translateX(56px); } }
+@keyframes ico-track { 0%, 15%, 85%, 100% { fill: var(--paper); } 32%, 68% { fill: var(--ink); } }
+@keyframes ico-knob { 0%, 15%, 85%, 100% { fill: var(--ink); } 32%, 68% { fill: var(--paper); } }
+@keyframes ico-knobspark { 0%, 15%, 85%, 100% { fill: var(--paper); } 32%, 68% { fill: var(--ink); } }
+
+/* Centred icon tiles */
+.case-figure-center { text-align: center; }
+.case-figure-center .case-icon svg { margin-inline: auto; }
+
+/* Image credit, matches the home page thumbnail captions */
+.case-fig { position: relative; margin: 0; min-width: 0; }
+.case-credit { position: absolute; top: 100%; right: 0; display: flex; justify-content: flex-end; gap: 16px; margin: 12px 0 0; font: 11px 'Chivo Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+.case-credit span { color: var(--muted); }
+.case-split .case-fig { grid-column: 6 / -1; }
+.case-split-flip .case-fig { grid-column: 1 / span 7; grid-row: 1; }
+@media (max-width: 1024px) {
+  .case-split .case-fig { order: -1; grid-column: auto; }
+  .case-split-flip .case-fig { grid-column: auto; grid-row: auto; }
+  .case-credit { position: static; }
+}
+
+/* Keep a long subhead on one line on wide screens */
+@media (min-width: 1050px) { .case-subhead--nowrap { white-space: nowrap; width: max-content; } }
+
+/* Narrower centred descriptions so the three tiles breathe */
+.case-figure-center p { max-width: 26ch; margin-inline: auto; }
+
