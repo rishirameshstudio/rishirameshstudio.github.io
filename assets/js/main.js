@@ -76,3 +76,25 @@ document.querySelectorAll('.case-toggle').forEach((toggle) => {
     label.addEventListener('click', () => setState(label.getAttribute('data-toggle-target')));
   });
 });
+
+document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+  const viewport = carousel.querySelector('.carousel-viewport');
+  const track = carousel.querySelector('.carousel-track');
+  const prevBtn = carousel.querySelector('[data-dir="prev"]');
+  const nextBtn = carousel.querySelector('[data-dir="next"]');
+  if (!track || !prevBtn || !nextBtn) return;
+  const slides = [...track.children];
+  const perView = 2;
+  const maxIndex = () => Math.max(0, slides.length - perView);
+  const step = () => (slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : viewport.clientWidth);
+  let i = 0;
+  const update = () => {
+    track.style.transform = `translateX(-${i * step()}px)`;
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i >= maxIndex();
+  };
+  prevBtn.addEventListener('click', () => { i = Math.max(0, i - 1); update(); });
+  nextBtn.addEventListener('click', () => { i = Math.min(maxIndex(), i + 1); update(); });
+  window.addEventListener('resize', update);
+  update();
+});
