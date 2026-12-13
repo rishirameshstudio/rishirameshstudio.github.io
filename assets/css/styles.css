@@ -154,11 +154,11 @@ section.content-section.faq-layout { padding: 32px var(--page-gutter) 96px; }
 .journal-info time { color: var(--muted); white-space: nowrap; }
 
 /* Underloved ideas: reuses the journal grid, with a sketch and a short note per card */
-.journal.ideas { padding-top: 72px !important; padding-bottom: 72px !important; }
-.ideas .journal-heading { margin-bottom: 24px; }
+section.journal { padding-top: 72px !important; padding-bottom: 72px !important; }
+.journal .journal-heading { margin-bottom: 24px; }
 .ideas-intro { max-width: 620px; margin: 0; line-height: 1.6; color: var(--muted); }
-.ideas .text-link { flex-shrink: 0; margin-left: 32px; }
-@media (max-width: 760px) { .ideas .text-link { margin-left: 0; } }
+.journal .text-link { flex-shrink: 0; margin-left: 32px; }
+@media (max-width: 760px) { .journal .text-link { margin-left: 0; } }
 .journal-image.sketch { --journal-art: linear-gradient(135deg,#d9dce2,#b9bec8 55%,#737987); }
 .journal-image img { width: 100%; height: 100%; object-fit: contain; background: var(--paper); }
 .journal-image:has(img)::after { content: none; }
