@@ -84,11 +84,13 @@ document.querySelectorAll('[data-carousel]').forEach((carousel) => {
   const nextBtn = carousel.querySelector('[data-dir="next"]');
   if (!track || !prevBtn || !nextBtn) return;
   const slides = [...track.children];
-  const perView = 2;
-  const maxIndex = () => Math.max(0, slides.length - perView);
+  const mobile = window.matchMedia('(max-width: 760px)');
+  const perView = () => (mobile.matches ? 1 : 2);
+  const maxIndex = () => Math.max(0, slides.length - perView());
   const step = () => (slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : viewport.clientWidth);
   let i = 0;
   const update = () => {
+    i = Math.min(i, maxIndex());
     track.style.transform = `translateX(-${i * step()}px)`;
     prevBtn.disabled = i === 0;
     nextBtn.disabled = i >= maxIndex();

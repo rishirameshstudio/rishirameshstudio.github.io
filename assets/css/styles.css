@@ -482,3 +482,11 @@ section.journal { padding-top: 72px !important; padding-bottom: 72px !important;
 .journal-post .case-section > h2.case-subhead { margin-top: 0; }
 .journal-post .case-section > .case-grid > .case-body { margin-top: 0; }
 .journal-post .case-next { padding: clamp(32px, 3vw, 48px) var(--page-gutter); font-size: clamp(28px, 2.6vw, 38px); }
+
+/* Carousel on mobile: one full-width card at a time, slim arrows either side */
+@media (max-width: 760px) {
+  .carousel { gap: 8px; }
+  .carousel { align-items: start; }
+  .carousel-arrow { width: 32px; height: 32px; font-size: 15px; margin-top: calc((100vw - 2 * var(--page-gutter) - 88px) / 3.3 - 16px); }
+  .carousel-track > * { flex: 0 0 100%; }
+}
