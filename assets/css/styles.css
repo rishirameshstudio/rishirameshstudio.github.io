@@ -231,6 +231,8 @@ section.journal { padding-top: 72px !important; padding-bottom: 72px !important;
 .case-landscape { aspect-ratio: 3 / 2; }
 .case-square { aspect-ratio: 1; }
 .case-portrait { aspect-ratio: 3 / 4; }
+.case-phone { aspect-ratio: 9 / 19.5; width: min(100%, 340px); margin-inline: auto; }
+.case-figure .case-phone + figcaption { text-align: center; }
 .case-pair, .case-cards, .case-quad, .case-collage, .case-trio { display: grid; gap: 24px; }
 .case-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .case-head .work-result + .work-result { margin-top: 24px; }
