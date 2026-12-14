@@ -39,7 +39,8 @@ button { border: 0; }
 .wordmark sup { position: absolute; top: -.08em; right: -.28em; font-size: .16em; letter-spacing: -.06em; border: .08em solid currentColor; width: 1.05em; height: 1.05em; border-radius: 50%; display: grid; place-items: center; }
 .hero-subtitle { margin: clamp(40px, 5vw, 72px) auto 0; font-size: clamp(19px, 2vw, 32px); line-height: 1.25; letter-spacing: -.045em; font-weight: 400; }
 .hero-meta { position: absolute; left: var(--page-gutter); right: var(--page-gutter); bottom: clamp(30px, 4.4vw, 70px); display: flex; align-items: center; justify-content: space-between; font: 12px 'Chivo Mono', monospace; letter-spacing: .04em; }
-.hero-clock { position: absolute; left: var(--page-gutter); top: 188px; writing-mode: vertical-rl; transform: rotate(180deg); font: 12px 'Chivo Mono', monospace; letter-spacing: .08em; }
+.intro-row { position: relative; container-type: inline-size; }
+.hero-clock { position: absolute; left: 0; top: 50%; writing-mode: vertical-rl; white-space: nowrap; transform: translateY(-50%) rotate(180deg); font: 12px 'Chivo Mono', monospace; letter-spacing: .08em; }
 .hero-social { display: flex; gap: 16px; align-items: center; }
 .hero-social a { transition: opacity .2s ease; }
 .hero-social a:hover { opacity: .48; }
@@ -57,12 +58,19 @@ button { border: 0; }
 
 section.content-section { padding: 120px var(--page-gutter); }
 .section-kicker { margin: 0 0 34px; color: var(--muted); font: 11px 'Chivo Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
-.manifesto { position: relative; text-align: center; padding-block: 120px !important; }
-.manifesto h2 { max-width: 820px; margin: 0 auto; font-size: clamp(34px, 3.34vw, 48px); line-height: 1.12; letter-spacing: -.075em; font-weight: 500; }
+.manifesto { position: relative; text-align: center; padding-block: 168px 120px !important; }
+.manifesto h1 { max-width: 820px; margin: 0 auto; font-size: clamp(34px, 3.34vw, 48px); line-height: 1.12; letter-spacing: -.075em; font-weight: 500; }
 .intro { display: flex; align-items: center; justify-content: center; gap: 2.5rem; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; }
 .intro-avatar { width: 13.5rem; height: 13.5rem; border-radius: 50%; object-fit: cover; flex-shrink: 0; display: block; }
 .intro-text { flex: 1; min-width: 18rem; max-width: 44rem; }
-.manifesto .intro-text h2 { margin: 0; text-align: left; }
+.manifesto .intro-text h1 { margin: 0; text-align: left; }
+/* The time mark is centred on the avatar: beside the text when there is room, above it when not */
+@container (min-width: 632px) { .intro { padding-inline: 44px; } }
+@container (max-width: 631px) {
+  .intro { flex-direction: column; }
+  .intro-text { flex: none; width: 100%; min-width: 0; }
+  .hero-clock { top: 6.75rem; }
+}
 .client-list { margin: calc(clamp(20px, 2.6vw, 42px) + 6px) auto 0; width: min(100%, 900px); overflow: hidden; position: relative; color: #727887; font-weight: 600; font-size: clamp(15px, 1.75vw, 24px); letter-spacing: -.055em; mask-image: linear-gradient(90deg, transparent 0, #000 11%, #000 89%, transparent 100%); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 11%, #000 89%, transparent 100%); }
 .client-list::before, .client-list::after { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; width: clamp(54px, 9vw, 120px); pointer-events: none; }
 .client-list::before { left: 0; background: linear-gradient(90deg, rgba(255,255,255,1), rgba(255,255,255,0)); }
@@ -306,12 +314,12 @@ section.journal { padding-top: 72px !important; padding-bottom: 72px !important;
   .hero { min-height: 780px; height: 100svh; padding-top: 31vh; }
   .wordmark { font-size: clamp(96px, 24vw, 170px); }
   .hero-subtitle { max-width: 310px; line-height: 1.25; margin-top: 48px; }
-  .hero-clock { top: 96px; bottom: auto; font-size: 10px; }
+  .hero-clock { font-size: 10px; }
   .hero-meta { bottom: 195px; font-size: 10px; }
   .hero-preview { height: 145px; gap: 8px; }
   .preview-tile { flex-basis: 43vw; }
-  .manifesto { padding: 32px var(--page-gutter) !important; }
-  .manifesto h2 { max-width: 340px; font-size: 24px; line-height: 1.15; }
+  .manifesto { padding: 108px var(--page-gutter) 32px !important; }
+  .manifesto h1 { max-width: 340px; font-size: 24px; line-height: 1.15; }
   .client-list { margin-top: 20px; font-size: clamp(14px, 4.2vw, 18px); }
   .client-track { animation-duration: 22s; }
   .client-set { gap: 24px; padding-right: 24px; }
@@ -482,13 +490,19 @@ section.journal { padding-top: 72px !important; padding-bottom: 72px !important;
 /* Journal article: tighter spacing */
 .journal-post .case-section { padding-top: clamp(40px, 4vw, 64px); padding-bottom: clamp(40px, 4vw, 64px); }
 .journal-post .case-section > h2.case-subhead { margin-top: 0; }
-.journal-post .case-section > .case-grid > .case-body { margin-top: 0; }
+.journal-post .case-section > .case-grid > .case-body { margin-top: clamp(20px, 2.4vw, 32px); }
+.journal-post .case-head { grid-column: 1 / -1; }
+.journal-post .case-subhead { max-width: 22ch; }
 .journal-post .case-next { padding: clamp(32px, 3vw, 48px) var(--page-gutter); font-size: clamp(28px, 2.6vw, 38px); }
 
 /* Carousel on mobile: one full-width card at a time, slim arrows either side */
 @media (max-width: 760px) {
-  .carousel { gap: 8px; }
-  .carousel { align-items: start; }
-  .carousel-arrow { width: 32px; height: 32px; font-size: 15px; margin-top: calc((100vw - 2 * var(--page-gutter) - 88px) / 3.3 - 16px); }
+  .journal { padding: 32px 16px !important; }
+  .journal .section-heading { padding: 0 8px; }
+  .carousel { gap: 6px; align-items: start; }
+  .carousel-arrow { width: 30px; height: 30px; font-size: 14px; margin-top: calc((100vw - 32px - 72px) / 3.3 - 15px); }
   .carousel-track > * { flex: 0 0 100%; }
+  .carousel .journal-info { flex-direction: column; gap: 6px; }
+  .carousel .journal-info > span { white-space: normal; }
+  .carousel .journal-info time { white-space: normal; }
 }

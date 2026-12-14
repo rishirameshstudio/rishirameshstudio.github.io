@@ -22,7 +22,7 @@ document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(e
 
 const clock = document.querySelector('#clock');
 function updateClock() {
-  clock.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+  clock.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
 }
 if (clock) {
   updateClock();

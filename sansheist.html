@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Sans Heist: a prototype that turns a photo of lettering into a font you can install.">
+  <title>Sans Heist — Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand-mark" href="index.html" aria-label="Studio home"><img src="assets/images/logo.svg" alt=""></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><i></i></button>
+  </header>
+  <div class="menu-panel" aria-hidden="true">
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="index.html#journal">Journal</a><a href="#contact">Contact</a>
+      <small>CREATIVE PRACTICE · EST. 2025</small>
+    </nav>
+  </div>
+
+  <main class="case">
+    <div class="case-hero art-blue" role="img" aria-label="Placeholder: Sans Heist showreel" data-label="Showreel"></div>
+
+    <section class="case-section case-grid reveal" aria-labelledby="case-title">
+      <aside class="case-head">
+        <h1 class="case-name" id="case-title">Sans Heist</h1>
+        <dl class="case-meta">
+          <div><dt>Collaborator</dt><dd>Divyaa Ravichandran</dd></div>
+          <div><dt>Stage</dt><dd>Prototype</dd></div>
+        </dl>
+      </aside>
+      <div class="case-body">
+        <p class="case-statement">Saw It. Took It.</p>
+        <p>That café sign. That gig poster. That suspiciously gorgeous lowercase g. Sans Heist turns your snapshot into a typeface you can take home.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="problem-title">
+      <div class="case-grid reveal">
+        <div class="case-head"><p class="section-kicker">The snag</p><h2 class="case-subhead" id="problem-title">Love, Paywalled</h2></div>
+        <div class="case-body"><p>You spot a font. You hunt it down. You find it. It wants a monthly subscription. Romance over.</p></div>
+      </div>
+      <div class="case-media case-wide reveal art-violet" role="img" aria-label="Placeholder: problem animation" data-label="Problem animation"></div>
+    </section>
+
+    <section class="case-section" aria-labelledby="how-title">
+      <div class="case-grid reveal">
+        <div class="case-head"><p class="section-kicker">The big idea</p><h2 class="case-subhead" id="how-title">Snap. Match. Make.</h2></div>
+        <div class="case-body"><p>Three moves from “what is that?” to typing with it.</p></div>
+      </div>
+      <div class="case-trio reveal">
+        <figure class="case-figure"><div class="case-media case-portrait art-blue" role="img" aria-label="Placeholder: camera screen" data-label="Camera screen"></div><figcaption><h3>Snap</h3><p>Point your camera at any lettering.</p></figcaption></figure>
+        <figure class="case-figure"><div class="case-media case-portrait art-slate" role="img" aria-label="Placeholder: matches screen" data-label="Matches screen"></div><figcaption><h3>Match</h3><p>See the likely original and its foundry, plus free alternatives.</p></figcaption></figure>
+        <figure class="case-figure"><div class="case-media case-portrait art-lime" role="img" aria-label="Placeholder: font export screen" data-label="Font export screen"></div><figcaption><h3>Make</h3><p>Want it? Sans Heist rebuilds it from scratch, as close to the original as it can.</p></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="guess-title">
+      <div class="case-grid reveal">
+        <div class="case-head"><p class="section-kicker">Missing letters</p><h2 class="case-subhead" id="guess-title">Guessing, Out Loud</h2></div>
+        <div class="case-body"><p>A sign reading “OPEN” gives you four letters. Sans Heist imagines the rest, and marks which letters it saw and which it made up. Tweak any that look off.</p></div>
+      </div>
+      <div class="case-media case-wide reveal art-amber" role="img" aria-label="Placeholder: glyph lab: seen and made-up letters" data-label="Glyph Lab: seen and made-up letters"></div>
+    </section>
+
+    <section class="case-section" aria-labelledby="draw-title">
+      <div class="case-grid reveal">
+        <div class="case-head"><p class="section-kicker">Your own hand</p><h2 class="case-subhead" id="draw-title">Scribble It Yourself</h2></div>
+        <div class="case-body"><p>Draw, paint or sketch a few letters. Sans Heist fills in the family. Your handwriting, now with a bold weight.</p></div>
+      </div>
+      <div class="case-pair reveal">
+        <div class="case-media case-landscape art-pink" role="img" aria-label="Placeholder: hand-drawn letters" data-label="Hand-drawn letters"></div>
+        <div class="case-media case-landscape art-violet" role="img" aria-label="Placeholder: finished typeface" data-label="Finished typeface"></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="hood-title">
+      <div class="case-grid reveal">
+        <div class="case-head"><p class="section-kicker">The how</p><h2 class="case-subhead" id="hood-title">Under The Hood</h2></div>
+        <div class="case-body"><p>Scene-text detection, OCR, image-to-image and font-generation models, sourced from Hugging Face, each take a turn.</p></div>
+      </div>
+      <ol class="case-points reveal">
+        <li><strong>Find:</strong> spot the lettering</li>
+        <li><strong>Read:</strong> work out which letters they are</li>
+        <li><strong>Clean:</strong> fix angle, glare and texture</li>
+        <li><strong>Match:</strong> compare with known fonts</li>
+        <li><strong>Grow:</strong> create the missing letters</li>
+        <li><strong>Ship:</strong> export OTF, TTF or WOFF2, plus SVG letters</li>
+      </ol>
+    </section>
+
+    <section class="case-section" aria-labelledby="screens-title">
+      <div class="case-grid reveal">
+        <div class="case-head"><p class="section-kicker">Walkthrough</p><h2 class="case-subhead" id="screens-title">The Screens</h2></div>
+        <div class="case-body"><p>Camera to library, one heist at a time.</p></div>
+      </div>
+      <div class="case-quad reveal">
+        <figure class="case-figure"><div class="case-media case-phone art-slate" role="img" aria-label="Placeholder: camera" data-label="Camera"></div><figcaption><h3>Camera</h3></figcaption></figure>
+        <figure class="case-figure"><div class="case-media case-phone art-violet" role="img" aria-label="Placeholder: crop" data-label="Crop"></div><figcaption><h3>Crop</h3></figcaption></figure>
+        <figure class="case-figure"><div class="case-media case-phone art-blue" role="img" aria-label="Placeholder: matches" data-label="Matches"></div><figcaption><h3>Matches</h3></figcaption></figure>
+        <figure class="case-figure"><div class="case-media case-phone art-slate" role="img" aria-label="Placeholder: glyph lab" data-label="Glyph Lab"></div><figcaption><h3>Glyph Lab</h3></figcaption></figure>
+        <figure class="case-figure"><div class="case-media case-phone art-violet" role="img" aria-label="Placeholder: draw pad" data-label="Draw Pad"></div><figcaption><h3>Draw Pad</h3></figcaption></figure>
+        <figure class="case-figure"><div class="case-media case-phone art-blue" role="img" aria-label="Placeholder: export" data-label="Export"></div><figcaption><h3>Export</h3></figcaption></figure>
+        <figure class="case-figure"><div class="case-media case-phone art-slate" role="img" aria-label="Placeholder: my library" data-label="My Library"></div><figcaption><h3>My Library</h3></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="double-title">
+      <div class="case-grid reveal">
+        <div class="case-head"><p class="section-kicker">The payoff</p><h2 class="case-subhead" id="double-title">Seeing Double</h2></div>
+        <div class="case-body"><p>Same curves, same quirks, zero subscription. Spot it, snap it, type with it. Your download gets its own name.</p></div>
+      </div>
+    </section>
+
+    <a class="case-next" href="index.html#projects">Next project →</a>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-cta reveal"><div><p class="section-kicker">( START A CONVERSATION )</p><h2>Have a good one in mind?</h2></div><div class="footer-contact"><p>I’d love to hear what you’re dreaming up. Tell me a little about it and I’ll take it from there.</p><a href="mailto:rishirameshdesign@gmail.com">rishirameshdesign@gmail.com&nbsp; ↗</a></div></div>
+    <div class="footer-bottom"><a class="footer-wordmark" href="index.html">Studio.</a><nav class="footer-links" aria-label="Footer"><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="index.html#journal">Journal</a><a href="#contact">Contact</a></nav><div class="footer-links footer-social"><a href="#contact">IN</a><a href="#contact">IG</a><a href="#contact">X</a></div></div>
+    <p class="footer-legal">© 2025 STUDIO — ALL RIGHTS RESERVED.</p>
+  </footer>
+</body>
+</html>
