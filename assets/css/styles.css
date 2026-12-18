@@ -67,8 +67,9 @@ section.content-section { padding: 120px var(--page-gutter); }
 /* The time mark is centred on the avatar: beside the text when there is room, above it when not */
 @container (min-width: 632px) { .intro { padding-inline: 44px; } }
 @container (max-width: 631px) {
-  .intro { flex-direction: column; }
+  .intro { flex-direction: column; gap: 1.5rem; }
   .intro-text { flex: none; width: 100%; min-width: 0; }
+  .manifesto .intro-text h1 { max-width: 11em; margin-inline: auto; text-align: left; text-wrap: balance; position: relative; left: .2em; }
   .hero-clock { top: 6.75rem; }
 }
 .client-list { margin: calc(clamp(20px, 2.6vw, 42px) + 6px) auto 0; width: min(100%, 900px); overflow: hidden; position: relative; color: #727887; font-weight: 600; font-size: clamp(15px, 1.75vw, 24px); letter-spacing: -.055em; mask-image: linear-gradient(90deg, transparent 0, #000 11%, #000 89%, transparent 100%); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 11%, #000 89%, transparent 100%); }
@@ -320,7 +321,7 @@ section.journal { padding-top: 72px !important; padding-bottom: 72px !important;
   .preview-tile { flex-basis: 43vw; }
   .manifesto { padding: 108px var(--page-gutter) 32px !important; }
   .manifesto h1 { max-width: 340px; font-size: 24px; line-height: 1.15; }
-  .client-list { margin-top: 20px; font-size: clamp(14px, 4.2vw, 18px); }
+  .client-list { margin-top: 48px; font-size: clamp(14px, 4.2vw, 18px); }
   .client-track { animation-duration: 22s; }
   .client-set { gap: 24px; padding-right: 24px; }
   .client-list span { min-width: 124px; }
@@ -505,4 +506,19 @@ section.journal { padding-top: 72px !important; padding-bottom: 72px !important;
   .carousel .journal-info { flex-direction: column; gap: 6px; }
   .carousel .journal-info > span { white-space: normal; }
   .carousel .journal-info time { white-space: normal; }
+}
+
+/* About page: copy beside a video box */
+.about-page .case-section.about-grid { padding-top: clamp(24px, 3vw, 40px); }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.about-title { font-size: clamp(40px, 5vw, 72px); margin-bottom: clamp(24px, 3vw, 40px); }
+.about-copy .case-body { grid-column: auto; max-width: 52ch; }
+.about-video { grid-column: 1; grid-row: 1; }
+.about-copy { grid-column: 2; grid-row: 1; }
+.about-video { position: sticky; top: 124px; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; border: 1px dashed var(--muted); border-radius: 12px; background: var(--line); }
+.about-video-label { color: var(--muted); font: 12px 'Chivo Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 760px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-video { position: static; order: -1; aspect-ratio: 1 / 1; grid-column: auto; grid-row: auto; }
+  .about-copy { grid-column: auto; grid-row: auto; }
 }
