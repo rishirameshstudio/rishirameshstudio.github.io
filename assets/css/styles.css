@@ -522,3 +522,36 @@ section.journal { padding-top: 72px !important; padding-bottom: 72px !important;
   .about-video { position: static; order: -1; aspect-ratio: 1 / 1; grid-column: auto; grid-row: auto; }
   .about-copy { grid-column: auto; grid-row: auto; }
 }
+
+/* Ethræ: a short description that follows an image, and a portrait image beside a landscape one */
+.case-section > .case-grid.case-tight { margin-top: clamp(24px, 3vw, 40px); }
+.case-pair.case-pair-portrait-first { grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); align-items: stretch; }
+.case-pair.case-pair-portrait-first > .case-media.case-landscape { aspect-ratio: auto; }
+@media (max-width: 760px) {
+  .case-pair.case-pair-portrait-first { grid-template-columns: 1fr; }
+  .case-pair.case-pair-portrait-first > .case-media.case-landscape { aspect-ratio: 3 / 2; }
+}
+
+/* A pair of images shown a quarter smaller, centred */
+.case-pair.case-pair-compact { width: 75%; margin-inline: auto; }
+
+.case-marquee-rect { aspect-ratio: 4 / 3; }
+.marquee-track > .case-media { flex: 0 0 100cqw; width: 100cqw; height: 100%; aspect-ratio: auto; border-radius: 0; }
+
+/* Slideshow with arrows beside the image, centred on it, and the caption above */
+.slideshow-mid { container-type: inline-size; padding-inline: 72px; }
+.slideshow-mid .slideshow-slide { display: flex; flex-direction: column; justify-content: flex-end; }
+.slideshow-mid .slideshow-slide figcaption { order: -1; margin: 0 0 18px; }
+.slideshow-mid .slideshow-nav { justify-content: center; height: 16px; }
+.slideshow-mid .slideshow-arrow { position: absolute; bottom: calc(36px + 100cqw / 3 - 26px); z-index: 2; }
+.slideshow-mid .slideshow-arrow[data-dir="prev"] { left: 0; }
+.slideshow-mid .slideshow-arrow[data-dir="next"] { right: 0; }
+@media (max-width: 760px) {
+  .slideshow-mid { padding-inline: 48px; }
+  .slideshow-mid .slideshow-arrow { width: 40px; height: 40px; font-size: 16px; bottom: calc(36px + 100cqw / 3 - 20px); }
+}
+/* Portrait (3:4) beside a 16:9 landscape at equal height */
+.case-pair.case-pair-portrait-169 { grid-template-columns: minmax(0, 27fr) minmax(0, 64fr); align-items: stretch; }
+.case-pair.case-pair-portrait-169 > .case-media { aspect-ratio: auto; height: 100%; }
+.case-pair.case-pair-portrait-169 > .case-portrait { aspect-ratio: 3 / 4; height: auto; }
+@media (max-width: 760px) { .case-pair.case-pair-portrait-169 { grid-template-columns: minmax(0, 27fr) minmax(0, 64fr); gap: 12px; } }
