@@ -100,3 +100,25 @@ document.querySelectorAll('[data-carousel]').forEach((carousel) => {
   window.addEventListener('resize', update);
   update();
 });
+
+const filterBar = document.querySelector('.project-filters');
+const filterToggle = document.querySelector('.filter-toggle');
+const filterPills = [...document.querySelectorAll('.filter-pill')];
+const workRows = [...document.querySelectorAll('#projects .work-row')];
+if (filterBar && filterToggle) {
+  const toggleLabel = filterToggle.querySelector('.filter-toggle-label');
+  filterToggle.addEventListener('click', () => {
+    const open = filterToggle.getAttribute('aria-expanded') !== 'true';
+    filterToggle.setAttribute('aria-expanded', String(open));
+    filterBar.classList.toggle('is-open', open);
+  });
+  filterPills.forEach(pill => pill.addEventListener('click', () => {
+    pill.setAttribute('aria-pressed', String(pill.getAttribute('aria-pressed') !== 'true'));
+    const active = filterPills.filter(p => p.getAttribute('aria-pressed') === 'true').map(p => p.dataset.filter);
+    workRows.forEach(row => {
+      const scope = (row.dataset.scope || '').split(' ');
+      row.hidden = active.length > 0 && !active.some(tag => scope.includes(tag));
+    });
+    toggleLabel.textContent = active.length ? `Filter (${active.length})` : 'Filter';
+  }));
+}

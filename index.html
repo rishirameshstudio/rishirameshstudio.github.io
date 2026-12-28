@@ -40,19 +40,21 @@
       <div class="client-list" aria-label="Selected clients">
         <div class="client-track">
           <div class="client-set">
-            <span>Beacon</span><span>◢ Fieldwork</span><span>✳ Common</span><span>◒ Otherday</span>
+            <span><img class="client-logo client-logo--tctd" src="assets/images/logo-tctd.webp" alt="TCTD" width="172" height="80"></span><span><img class="client-logo client-logo--klynk" src="assets/images/logo-klynk.webp" alt="Klynk" width="167" height="50"></span><span>Ethræ</span><span><img class="client-logo client-logo--pawtrail" src="assets/images/logo-pawtrail.webp" alt="Pawtrail" width="283" height="64"></span>
           </div>
           <div class="client-set" aria-hidden="true">
-            <span>Beacon</span><span>◢ Fieldwork</span><span>✳ Common</span><span>◒ Otherday</span>
+            <span><img class="client-logo client-logo--tctd" src="assets/images/logo-tctd.webp" alt="" width="172" height="80"></span><span><img class="client-logo client-logo--klynk" src="assets/images/logo-klynk.webp" alt="" width="167" height="50"></span><span>Ethræ</span><span><img class="client-logo client-logo--pawtrail" src="assets/images/logo-pawtrail.webp" alt="" width="283" height="64"></span>
           </div>
         </div>
       </div>
     </section>
 
     <section class="content-section" id="projects">
-      <div class="section-heading reveal"><h2>Latest<br>Projects.</h2></div>
+      <div class="section-heading reveal"><h2>Latest<br>Projects.</h2>
+        <div class="project-filters"><button class="filter-toggle" type="button" aria-expanded="false" aria-controls="filter-list"><span class="filter-toggle-label">Filter</span></button><div class="filter-list" id="filter-list" role="group" aria-label="Filter projects by scope"><button class="filter-pill" type="button" aria-pressed="false" data-filter="industrial">Industrial Design</button><button class="filter-pill" type="button" aria-pressed="false" data-filter="uiux">UI/UX</button><button class="filter-pill" type="button" aria-pressed="false" data-filter="branding">Branding</button><button class="filter-pill" type="button" aria-pressed="false" data-filter="service">Service Design</button><button class="filter-pill" type="button" aria-pressed="false" data-filter="hmi">HMI</button></div></div>
+      </div>
       <div class="work-list">
-        <a class="work-row reveal" href="guidely.html">
+        <a class="work-row reveal" data-scope="industrial hmi" href="guidely.html">
           <div class="work-info">
             <h3 class="work-title work-title--nowrap">Guidely - Everybody’s Cup of Coffee</h3>
             <div class="work-detail">
@@ -65,46 +67,7 @@
             <figcaption class="work-category">Design for Accessibility, Industrial Design, HMI <span>_ 2024</span></figcaption>
           </figure>
         </a>
-        <a class="work-row reveal" href="pawtrail.html">
-          <div class="work-info">
-            <h3 class="work-title">Pawtrail - Track The Pack</h3>
-            <div class="work-detail">
-              <p class="work-desc">Moving abroad is stressful. Moving abroad with your dog in the cargo hold is worse. Pawtrail tracks pets door to arrivals, so owners can relax and agents can get on with it.</p>
-              <div class="work-result"><span class="work-marker" aria-hidden="true">+</span><p class="work-achievement">Flight-tested in 14 real client trials, with 3 Dutch pet relocation agencies, on routes to the US, Australia, the UAE and Bonaire.</p><span></span></div>
-            </div>
-          </div>
-          <figure class="work-media">
-            <div class="work-reel art-pink" role="img" aria-label="Pawtrail project reel"></div>
-            <figcaption class="work-category">Product, Branding, UI/UX, and Service Design <span>_ 2024</span></figcaption>
-          </figure>
-        </a>
-        <a class="work-row reveal" href="beacon.html">
-          <div class="work-info">
-            <h3 class="work-title">Beacon - Off-Grid, On Track</h3>
-            <div class="work-detail">
-              <p class="work-desc">Out on the trail, a phone loses signal and can’t read a gloved tap. Beacon is a rugged, offline navigation module that keeps adventure bikers on track.</p>
-              <div class="work-result"><span class="work-marker" aria-hidden="true">+</span><p class="work-achievement">Cut costs by [X]% and raised heuristic scores by [X]% compared with [competitors].</p><span></span></div>
-            </div>
-          </div>
-          <figure class="work-media">
-            <div class="work-reel art-four" role="img" aria-label="Beacon project reel"></div>
-            <figcaption class="work-category">Industrial Design, HMI, and UI/UX <span>_ 2026</span></figcaption>
-          </figure>
-        </a>
-        <a class="work-row reveal" href="atherhmi.html">
-          <div class="work-info">
-            <h3 class="work-title">Ather Rizta Z - Same Scooter, Smarter Screen</h3>
-            <div class="work-detail">
-              <p class="work-desc">A great electric scooter deserves a screen with the same energy, but today’s is crowded and unclear. This personal take puts the most important information first.</p>
-              <div class="work-result"><span class="work-marker" aria-hidden="true">+</span><p class="work-achievement">Cut on-screen elements by [X]% and improved heuristic scores by [X]%, benchmarked against [source].</p><span></span></div>
-            </div>
-          </div>
-          <figure class="work-media">
-            <div class="work-reel art-five" role="img" aria-label="Ather HMI project reel"></div>
-            <figcaption class="work-category">HMI, UI/UX Case study <span>_ 2026</span></figcaption>
-          </figure>
-        </a>
-        <a class="work-row reveal" href="ethrae.html">
+        <a class="work-row reveal" data-scope="branding uiux" href="ethrae.html">
           <div class="work-info">
             <h3 class="work-title">Ethræ - Conversations Over Calculations</h3>
             <div class="work-detail">
@@ -117,7 +80,46 @@
             <figcaption class="work-category">Product, Branding, and UI/UX <span>_ 2025</span></figcaption>
           </figure>
         </a>
-        <a class="work-row reveal" href="sansheist.html">
+        <a class="work-row reveal" data-scope="industrial hmi uiux" href="beacon.html">
+          <div class="work-info">
+            <h3 class="work-title">Beacon - Off-Grid, On Track</h3>
+            <div class="work-detail">
+              <p class="work-desc">Out on the trail, a phone loses signal and can’t read a gloved tap. Beacon is a rugged, offline navigation module that keeps adventure bikers on track.</p>
+              <div class="work-result"><span class="work-marker" aria-hidden="true">+</span><p class="work-achievement">Cut costs by [X]% and raised heuristic scores by [X]% compared with [competitors].</p><span></span></div>
+            </div>
+          </div>
+          <figure class="work-media">
+            <div class="work-reel art-four" role="img" aria-label="Beacon project reel"></div>
+            <figcaption class="work-category">Industrial Design, HMI, and UI/UX <span>_ 2026</span></figcaption>
+          </figure>
+        </a>
+        <a class="work-row reveal" data-scope="branding uiux service" href="pawtrail.html">
+          <div class="work-info">
+            <h3 class="work-title">Pawtrail - Track The Pack</h3>
+            <div class="work-detail">
+              <p class="work-desc">Moving abroad is stressful. Moving abroad with your dog in the cargo hold is worse. Pawtrail tracks pets door to arrivals, so owners can relax and agents can get on with it.</p>
+              <div class="work-result"><span class="work-marker" aria-hidden="true">+</span><p class="work-achievement">Flight-tested in 14 real client trials, with 3 Dutch pet relocation agencies, on routes to the US, Australia, the UAE and Bonaire.</p><span></span></div>
+            </div>
+          </div>
+          <figure class="work-media">
+            <div class="work-reel art-pink" role="img" aria-label="Pawtrail project reel"></div>
+            <figcaption class="work-category">Product, Branding, UI/UX, and Service Design <span>_ 2024</span></figcaption>
+          </figure>
+        </a>
+        <a class="work-row reveal" data-scope="hmi uiux" href="atherhmi.html">
+          <div class="work-info">
+            <h3 class="work-title">Ather Rizta Z - Same Scooter, Smarter Screen</h3>
+            <div class="work-detail">
+              <p class="work-desc">A great electric scooter deserves a screen with the same energy, but today’s is crowded and unclear. This personal take puts the most important information first.</p>
+              <div class="work-result"><span class="work-marker" aria-hidden="true">+</span><p class="work-achievement">Cut on-screen elements by [X]% and improved heuristic scores by [X]%, benchmarked against [source].</p><span></span></div>
+            </div>
+          </div>
+          <figure class="work-media">
+            <div class="work-reel art-five" role="img" aria-label="Ather HMI project reel"></div>
+            <figcaption class="work-category">HMI, UI/UX Case study <span>_ 2026</span></figcaption>
+          </figure>
+        </a>
+        <a class="work-row reveal" data-scope="uiux" href="sansheist.html">
           <div class="work-info">
             <h3 class="work-title">Sans Heist - Saw It. Took It.</h3>
             <div class="work-detail">
