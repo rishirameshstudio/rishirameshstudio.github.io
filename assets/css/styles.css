@@ -22,12 +22,17 @@ button { border: 0; }
 .brand-mark { display: grid; place-items: center; width: 42px; height: 42px; }
 .brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .menu-toggle { width: 48px; height: 48px; display: grid; place-items: center; background: transparent; cursor: pointer; position: relative; }
-.menu-toggle i, .menu-toggle i::after { content: ""; position: absolute; width: 40px; height: 2px; background: var(--ink); transition: transform .3s var(--ease), opacity .2s ease; }
+.menu-toggle i, .menu-toggle i::after { content: ""; position: absolute; width: 40px; height: 2px; background: var(--ink); transition: transform .4s var(--ease), opacity .2s ease; }
 .menu-toggle i { top: 50%; left: 50%; transform: translate(-50%, -50%); }
 .menu-toggle i::after { top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(90deg); }
-.menu-open .menu-toggle i::after { transform: translate(-50%, -50%) rotate(90deg) scaleY(0); opacity: 0; }
-.menu-panel { position: fixed; inset: 0; z-index: 19; display: grid; place-items: center; background: var(--paper); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
-.menu-open .menu-panel { opacity: 1; visibility: visible; }
+.menu-open .menu-toggle i { transform: translate(-50%, -50%) rotate(45deg); }
+.menu-panel { position: fixed; inset: 0; z-index: 19; display: grid; place-items: center; background: var(--paper); opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s; }
+.menu-open .menu-panel { opacity: 1; visibility: visible; transition: opacity .5s ease, visibility 0s; }
+.menu-panel nav > * { opacity: 0; transform: translateY(18px); transition: opacity .3s ease, transform .3s ease; }
+.menu-open .menu-panel nav > * { opacity: 1; transform: none; transition: opacity .6s ease var(--d, .1s), transform .7s var(--ease) var(--d, .1s); }
+.menu-panel nav > :nth-child(2) { --d: .16s; } .menu-panel nav > :nth-child(3) { --d: .22s; } .menu-panel nav > :nth-child(4) { --d: .28s; } .menu-panel nav > :nth-child(5) { --d: .34s; } .menu-panel nav > :nth-child(6) { --d: .4s; } .menu-panel nav > :nth-child(7) { --d: .46s; }
+html { scrollbar-gutter: stable; }
+@media (prefers-reduced-motion: reduce) { .menu-panel, .menu-panel nav > *, .menu-toggle i, .menu-toggle i::after { transition-duration: .01s; transition-delay: 0s; } }
 .menu-panel nav { display: grid; gap: 4px; text-align: center; }
 .menu-panel a { font-size: clamp(40px, 4.17vw, 60px); font-weight: 600; letter-spacing: -.065em; line-height: 1.08; transition: color .2s ease; }
 .menu-panel a:hover { color: #a79cb8; }
@@ -615,3 +620,21 @@ section.journal { padding-top: 72px !important; padding-bottom: 72px !important;
 .case-ipad { aspect-ratio: 4 / 3; width: 100%; }
 .case-split .case-media.device-frame.case-phone { width: min(100%, 340px); justify-self: center; }
 .step-count { margin: 0 0 18px; color: var(--muted); font-size: clamp(44px, 6vw, 88px); font-weight: 500; letter-spacing: -.07em; line-height: 1; }
+
+/* Footer logo */
+.footer-logo { display: inline-block; line-height: 0; margin-left: calc(clamp(96px, 12vw, 176px) * -.32); }
+.footer-logo img { display: block; width: auto; height: clamp(96px, 12vw, 176px); mix-blend-mode: lighten; }
+
+/* Softer labels: sentence case in the main sans instead of mono caps */
+.section-kicker, .case-meta dt, .case-cards .case-tag, .case-quote figcaption, .work-category, .case-credit, .case-toggle-label,
+.filter-toggle, .filter-pill, .about-video-label, .menu-panel small, .footer-legal { font-family: inherit; text-transform: none; letter-spacing: 0; }
+.section-kicker { font-size: 14px; }
+.section-kicker.journal-number { font-size: 18px; }
+.case-meta dt, .case-cards .case-tag, .case-quote figcaption, .work-category, .case-credit { font-size: 13px; }
+.case-toggle-label { font-size: 15px; font-weight: 600; }
+.filter-toggle, .filter-pill { font-size: 13px; }
+.about-video-label { font-size: 14px; }
+.menu-panel small { font-size: 13px; }
+.footer-legal { font-size: 12px; }
+
+.hero-clock { font-family: inherit; font-size: 14px; letter-spacing: 0; }
