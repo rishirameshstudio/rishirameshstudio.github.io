@@ -26,11 +26,11 @@ button { border: 0; }
 .menu-toggle i { top: 50%; left: 50%; transform: translate(-50%, -50%); }
 .menu-toggle i::after { top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(90deg); }
 .menu-open .menu-toggle i { transform: translate(-50%, -50%) rotate(45deg); }
-.menu-panel { position: fixed; inset: 0; z-index: 19; display: grid; place-items: center; background: var(--paper); opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s; }
-.menu-open .menu-panel { opacity: 1; visibility: visible; transition: opacity .5s ease, visibility 0s; }
-.menu-panel nav > * { opacity: 0; transform: translateY(18px); transition: opacity .3s ease, transform .3s ease; }
-.menu-open .menu-panel nav > * { opacity: 1; transform: none; transition: opacity .6s ease var(--d, .1s), transform .7s var(--ease) var(--d, .1s); }
-.menu-panel nav > :nth-child(2) { --d: .16s; } .menu-panel nav > :nth-child(3) { --d: .22s; } .menu-panel nav > :nth-child(4) { --d: .28s; } .menu-panel nav > :nth-child(5) { --d: .34s; } .menu-panel nav > :nth-child(6) { --d: .4s; } .menu-panel nav > :nth-child(7) { --d: .46s; }
+.menu-panel { position: fixed; inset: 0; z-index: 19; display: grid; place-items: center; background: var(--paper); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
+.menu-open .menu-panel { opacity: 1; visibility: visible; transition: opacity .3s ease, visibility 0s; }
+.menu-panel nav > * { opacity: 0; transform: translateY(10px); transition: opacity .25s ease, transform .25s ease; }
+.menu-open .menu-panel nav > * { opacity: 1; transform: none; transition: opacity .4s ease var(--d, 0s), transform .5s var(--ease) var(--d, 0s); }
+.menu-panel nav > :nth-child(2) { --d: .03s; } .menu-panel nav > :nth-child(3) { --d: .06s; } .menu-panel nav > :nth-child(4) { --d: .09s; } .menu-panel nav > :nth-child(5) { --d: .12s; } .menu-panel nav > :nth-child(6) { --d: .15s; } .menu-panel nav > :nth-child(7) { --d: .18s; }
 html { scrollbar-gutter: stable; }
 @media (prefers-reduced-motion: reduce) { .menu-panel, .menu-panel nav > *, .menu-toggle i, .menu-toggle i::after { transition-duration: .01s; transition-delay: 0s; } }
 .menu-panel nav { display: grid; gap: 4px; text-align: center; }
